@@ -1,0 +1,223 @@
+Between <script> Tags
+
+<script>alert('Hello')</script>
+
+Via <script> import
+
+<script src="script.js"></script>
+
+We can't use a self closing script tag <script/> but we should always have an opening and closing script tag
+
+<script src="script.js" defer></script>
+
+defer will executed only after the whole html document is read and parsed
+
+<script src="script.js" type="module"></script>
+
+Type = "module" can be used to import and export the js 
+
+React uses a build process
+
+react-scripts library takes your code and then transforms
+
+The code is transformed because 
+
+1) Raw uprocessed react code won't execute in the browser
+jsx is not a default javascript feature
+2)the code would not be optimized for production(minified)
+That is why react project requires as build process that transforms your code
+That is the need for node js that is needed for the build and transformation
+
+In util.js
+export let key = "abc"
+
+in another js file
+import {key} from "./utils.js"
+
+You won't see the import export etc in the inspect as it is all been done and taken
+care of using the react-scripts
+
+
+export default "abc";
+export let key1 = "abc"
+export let key2 = "abc"
+
+this is to specify this is the default thing that is exported from this file
+
+export default is used only you want to export one value in the file
+
+import key1 from "./utils.js"
+
+import {key1, key2} from "./units.js"
+
+import * as unit from "./units.js"
+
+import {key2 as acutalkey} from "./utils.js"
+
+as is the alias
+
+variables
+---------------
+
+let userName = "abc"
+const password = "password"
+
+constants can never be reassigned
+
+operators
+---------------
+
++ for sum and concatination
+=== for checking equality
+
+function and parameters
+----------------
+
+fuction greet(){
+    console.log("greeting")
+}
+
+great();
+arrow/ anonymous function
+export default function () {
+ conosle.log("Hello");
+}
+
+export default (userName, message) => {
+    console.log("Hello")
+} 
+
+if there is only one parameters you can avoid brackets
+
+(userName) => {...}
+
+userName => {...}
+
+This will not work with 2 parameters
+
+We can also avoid return statements
+
+number => {
+    return number * 3;
+}
+
+number => number * 3;
+
+Trying to return object
+
+number => ({age:number})
+
+Objects and classes
+----------------------
+
+const user = {
+    name : "Max",
+    age : 34
+    greet(){
+        console.log('Hello');
+        console.log(this.age);
+    }
+};
+
+console.log(user);
+
+class User{
+    constructor(name,age){
+        this.name = name;
+        this.age = age;
+    }
+    greet(){
+        console.log("Hi")
+    }
+}
+const user = new User("Name",23);
+console.log(user);
+
+Arrays#
+--------------
+
+const hobbies = ["sports", "cooking","eating"]
+console.log(hobbies[0]);
+hobbies.push("Working");
+console.log(hobbies);
+
+hobbies.findIndex((item)=>{
+    return item === "sports"
+})
+
+const editHobbies = hobbies.map((item)=>item+"!");
+
+Destructing
+--------------
+
+const [firstName, lastName] = ["Max","Rahul"]
+
+console.log(firstName)
+console.log(lastName)
+
+const {name:userName,age} = {
+    name:"Max",
+    age: 24
+}
+
+: is used for the alias
+
+console.log(userName);
+console.log(age);
+
+const order ={
+    id:12,
+    value:23
+}
+
+function startOrder({id,value}){
+    console.log(id)
+}
+
+Merging Arrays (spread operators)
+-------------------
+
+const hobbies = ["abc","def"]
+
+const newHobbies = ["Reading"];
+
+const mergedHobbies = [...hobbies,...newHobbies];
+
+condition
+------------
+
+if(abc ==="abc"){
+    else if(){
+
+    }
+    else{
+
+    }
+}
+
+for (const hobyy of hobbies){
+    console.log(hobby);
+}
+
+Chaning Dom is not done in react
+
+we can pass functions to funcitons in javascipt
+
+function handleTimeout(){
+    console.log("Timed out!");
+}
+
+setTimeout(handleTimeout,2000);
+setTimeout(()=>{
+    console.log("anonymous function passed will not be executed untill the time passes the timeout value")
+},4000);
+
+//just passing the function name, you are passing the value to the function
+
+Nested javascipt functions
+
+Arrays and objects in javascipt and which uses reference values
+
+const hobbies = ["abc", "def"]
+hobbies.push("ghi");
+console.log(hobbies);
